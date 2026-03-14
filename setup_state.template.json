@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "initialized_at": null,
+  "last_updated": null,
+  "openclaw_version": null,
+  "modules": {
+    "01-skills-core": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "02-skill-guard": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "03-skill-detector": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "04-memory-system": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "05-mission-control": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "06-autonomous-agents": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "07-self-improving-skills": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "08-multi-user": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "09-cron-automation": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "10-monitoring": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "11-security": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "12-prompt-templates": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    },
+    "13-backup-recovery": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
+    }
+  }
+}
