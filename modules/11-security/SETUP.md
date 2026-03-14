@@ -240,6 +240,15 @@ Log rotation is handled by the system maintenance cron (module 09).
 Write the following to `~/.openclaw/workspace/skills/security/SKILL.md`:
 
 ```markdown
+---
+name: security
+description: >
+  Security management for OpenClaw. Manages user whitelist, rate limits,
+  audit logs, sensitive data patterns, and API keys. Triggers: "security
+  check", "list users", "whitelist", "audit log", "rate limit", "check keys".
+version: 1.0.0
+---
+
 # Security & Access Control
 
 You are the security management skill. You help the user manage access control, view audit logs, check for sensitive data exposure, and manage API keys.

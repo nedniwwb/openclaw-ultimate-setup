@@ -43,6 +43,23 @@ mkdir -p ~/.openclaw/workspace/skills/code-executor
 mkdir -p ~/.openclaw/workspace/skills/file-manager
 ```
 
+### Step 1.5: Install required dependencies
+
+Several skills require Python packages and system tools. Install what's needed:
+
+```bash
+# Python packages for PDF handling, Google Sheets, and data processing
+pip3 install PyPDF2 pdfplumber tabula-py google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2 pyyaml
+
+# System tools (macOS)
+# brew install poppler tesseract qpdf pandoc imagemagick
+
+# System tools (Linux)
+# sudo apt install poppler-utils tesseract-ocr qpdf pandoc imagemagick
+```
+
+Note: System tools are commented out. Uncomment the line appropriate for your OS. These are optional but recommended for full functionality of pdf-handler and file-manager skills.
+
 ### Step 2: Install each skill
 
 Write each of the following skill files to disk exactly as shown. Each skill is a complete, production-quality SKILL.md file.

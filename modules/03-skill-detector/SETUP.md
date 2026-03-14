@@ -28,11 +28,7 @@
    fi
    ```
 
-3. Read the reference content for this module:
-   ```
-   Read file: /Users/pavel/bot_projects/openclaw_setup/skill_detector.md
-   ```
-   This file contains the complete skill detector skill content. Use it as the basis for the SKILL.md file below. The content below is derived from that reference file.
+3. The SKILL.md content below is derived from the skill_detector.md reference file included in this repository's assets/ directory. The complete content is embedded in Step 2 below, so no external file read is needed.
 
 4. Check if HEARTBEAT.md exists (needed for passive detection integration):
    ```bash

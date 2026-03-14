@@ -46,9 +46,10 @@ OpenClaw will:
 | # | Module | What It Does |
 |---|--------|-------------|
 | 05 | **Mission Control** | Web dashboard for managing skills, agents, crons, and system health |
-| 06 | **Autonomous Agents** | Multi-model subagent team (GPT-5.4, Claude, Qwen) for parallel work |
+| 06 | **Autonomous Agents** | 15 pre-configured AI agents (Coder, Chief, Researcher, QA, DevOps, Security Auditor, etc.) with team presets |
 | 07 | **Self-Improving Skills** | AutoResearch pattern - skills that evolve and improve through usage feedback |
 | 08 | **Multi-User** | Separate Telegram bots per user with context isolation and permissions |
+| 14 | **Agent Teams** | Team organization patterns, workflow templates, performance tracking, Mission Control integration |
 
 ### Operations Modules
 
@@ -85,6 +86,7 @@ Run `check` to verify all installed modules are healthy. The system detects brok
 06-autonomous-agents --> 05
 07-self-improving   --> 01, 03
 08-multi-user       --> (none)
+14-agent-teams      --> 06
 09-cron-automation  --> (none)
 10-monitoring       --> 09
 11-security         --> (none)
@@ -121,6 +123,7 @@ openclaw-ultimate-setup/
 │   ├── 06-autonomous-agents/SETUP.md  # Multi-model agent team
 │   ├── 07-self-improving-skills/SETUP.md  # Skills that evolve
 │   ├── 08-multi-user/SETUP.md         # Per-user Telegram bots
+│   ├── 14-agent-teams/SETUP.md       # Team organization & workflows
 │   ├── 09-cron-automation/SETUP.md    # Scheduled tasks
 │   ├── 10-monitoring/SETUP.md         # Health checks & alerts
 │   ├── 11-security/SETUP.md           # Access control & audit
@@ -139,7 +142,7 @@ For a complete setup, install in this order:
 1. **Phase 1 - Foundation**: `install 01 04 11` (Skills + Memory + Security)
 2. **Phase 2 - Intelligence**: `install 02 03 07` (Skill management + self-improvement)
 3. **Phase 3 - Automation**: `install 09 10 13` (Crons + monitoring + backups)
-4. **Phase 4 - Power**: `install 05 06 08 12` (Dashboard + agents + multi-user + templates)
+4. **Phase 4 - Power**: `install 05 06 14 08 12` (Dashboard + agents + teams + multi-user + templates)
 
 Or just `install all` and let the orchestrator handle the order.
 

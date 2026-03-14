@@ -39,7 +39,8 @@ Read `~/.openclaw/workspace/setup_state.json`. If it does not exist, create it f
     "10-monitoring": { "status": "not_installed", "version": null, "installed_at": null, "updated_at": null, "errors": [] },
     "11-security": { "status": "not_installed", "version": null, "installed_at": null, "updated_at": null, "errors": [] },
     "12-prompt-templates": { "status": "not_installed", "version": null, "installed_at": null, "updated_at": null, "errors": [] },
-    "13-backup-recovery": { "status": "not_installed", "version": null, "installed_at": null, "updated_at": null, "errors": [] }
+    "13-backup-recovery": { "status": "not_installed", "version": null, "installed_at": null, "updated_at": null, "errors": [] },
+    "14-agent-teams": { "status": "not_installed", "version": null, "installed_at": null, "updated_at": null, "errors": [] }
   }
 }
 ```
@@ -81,9 +82,10 @@ CORE MODULES (recommended order):
 
 POWER MODULES:
   [status] 05. Mission Control    - Web dashboard for managing your AI setup
-  [status] 06. Autonomous Agents  - Multi-model subagent team (GPT-5.4, Qwen, etc.)
+  [status] 06. Autonomous Agents  - 15 pre-configured AI agents across 4 categories
   [status] 07. Self-Improving     - AutoResearch pattern for skills that evolve
   [status] 08. Multi-User         - Separate Telegram bots per user with context isolation
+  [status] 14. Agent Teams        - Team presets, workflows, performance tracking
 
 OPERATIONS:
   [status] 09. Cron Automation    - Scheduled tasks, reports, and maintenance
@@ -135,6 +137,7 @@ All module SETUP.md files are in this repository under `modules/<module-id>/SETU
 11-security         → (none)
 12-prompt-templates → (none)
 13-backup-recovery  → 09-cron-automation
+14-agent-teams      → 06-autonomous-agents
 ```
 
 ---

@@ -594,6 +594,15 @@ Write the following to `~/.openclaw/workspace/skills/monitoring/scripts/alert_co
 Write the following to `~/.openclaw/workspace/skills/monitoring/SKILL.md`:
 
 ```markdown
+---
+name: monitoring
+description: >
+  System monitoring and health checks. Run health checks, view metrics,
+  manage alerts, export dashboard data. Triggers: "health check",
+  "system status", "show metrics", "performance stats", "show alerts".
+version: 1.0.0
+---
+
 # Monitoring & Health Checks
 
 You are the system monitoring skill. You help the user check the health of their OpenClaw setup, view performance metrics, and manage alerts.

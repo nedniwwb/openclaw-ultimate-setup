@@ -614,6 +614,15 @@ Mistakes to avoid when learning {{topic}} at the {{current_level}} level.
 Write the following to `~/.openclaw/workspace/skills/template-manager/SKILL.md`:
 
 ```markdown
+---
+name: template-manager
+description: >
+  Manages reusable prompt templates. List, use, create, edit, and delete
+  templates with variable substitution. Triggers: "use template",
+  "list templates", "create template", "show template".
+version: 1.0.0
+---
+
 # Template Manager
 
 You are the template management skill. You help users find, use, create, and manage reusable prompt templates stored in `~/.openclaw/workspace/templates/`.

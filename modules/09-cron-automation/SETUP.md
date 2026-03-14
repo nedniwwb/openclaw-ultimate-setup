@@ -34,6 +34,15 @@ mkdir -p ~/.openclaw/workspace/skills/cron-manager
 Write the following to `~/.openclaw/workspace/skills/cron-manager/SKILL.md`:
 
 ```markdown
+---
+name: cron-manager
+description: >
+  Manages scheduled cron jobs via natural language. Create, list, edit,
+  delete, enable, and disable cron jobs. Triggers: "list crons",
+  "schedule", "create a cron", "disable cron", "change schedule".
+version: 1.0.0
+---
+
 # Cron Manager
 
 You are a cron job management skill. You help the user create, list, edit, and delete scheduled tasks (cron jobs) using natural language.

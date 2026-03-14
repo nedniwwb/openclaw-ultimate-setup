@@ -107,6 +107,14 @@
       "updated_at": null,
       "config": {},
       "errors": []
+    },
+    "14-agent-teams": {
+      "status": "not_installed",
+      "version": null,
+      "installed_at": null,
+      "updated_at": null,
+      "config": {},
+      "errors": []
     }
   }
 }

@@ -392,6 +392,15 @@ chmod +x ~/.openclaw/workspace/skills/backup/scripts/restore.sh
 Write the following to `~/.openclaw/workspace/skills/backup/SKILL.md`:
 
 ```markdown
+---
+name: backup-recovery
+description: >
+  Automated backup and recovery management. Create, list, verify, and
+  restore backups. Export/import setups. Triggers: "backup now",
+  "list backups", "restore", "backup status", "export setup", "verify backup".
+version: 1.0.0
+---
+
 # Backup & Recovery
 
 You are the backup and recovery management skill. You help the user create backups, restore from backups, and manage backup schedules.
