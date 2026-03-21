@@ -63,6 +63,29 @@ Before any module installation, verify:
 
 If any critical check fails, report it and ask the user how to proceed.
 
+### Step 2.5: One-time host prerequisites (do this before modules that need sudo/system services)
+
+Before installing modules that touch system packages, Python build deps, or PostgreSQL (especially modules 01 and 04), stop and ask the user to batch that work into **one early prerequisite block** instead of prompting repeatedly later.
+
+For Ubuntu/Debian, recommend this exact pattern:
+
+```bash
+sudo apt update
+sudo apt install -y \
+  git curl build-essential python3-pip python3-venv libpq-dev \
+  postgresql postgresql-contrib
+sudo systemctl enable --now postgresql
+python3 -m pip install --user --upgrade pip psycopg2-binary
+sudo -u postgres psql -c "CREATE DATABASE openclaw_memory;" 2>/dev/null || true
+```
+
+Then explain these approval rules for OpenClaw 2026.3.13 before proceeding:
+- For a setup session that needs elevated exec, have the user send `/elevated full` first.
+- When exec approval is requested, the user should reply with the **exact** `/approve <id> allow-once|allow-always|deny` command provided by OpenClaw.
+- If Telegram approvals are unavailable, tell the user to enable chat exec approvals in config or approve from the Control UI / terminal UI before retrying.
+
+Also point the user to `PRACTICAL-SETUP-NOTES.md` for current guidance on Telegram exec approvals, Control UI access, and Gemini key setup.
+
 ---
 
 ## STEP 3: Present Module Menu
