@@ -24,6 +24,9 @@ Before installing, verify:
 
 ## INSTALLATION STEPS
 
+**Practical note for OpenClaw 2026.3.13:** after installing Mission Control, the normal way to open the UI is `openclaw dashboard`. Mention this explicitly to the user so they do not go hunting for an old `control-ui` command name.
+
+
 ### Step 1: Create directory structure
 
 ```bash

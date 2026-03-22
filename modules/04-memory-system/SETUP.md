@@ -193,19 +193,46 @@ If you found project information in the existing files, compile it into the form
 
 ### Layer 4: Vector DB (PostgreSQL + pgvector)
 
-**IMPORTANT:** This layer requires PostgreSQL. If PostgreSQL is not available, skip this entire layer and report it as skipped. All other layers work without it.
+**IMPORTANT:** This layer is where most real-world setup friction happens. Do **not** drip-feed sudo prompts and partial DB setup across multiple steps. Batch host prep first, then come back here. If PostgreSQL or pgvector is unavailable, skip this layer and continue with Layers 5-6.
 
-#### Step 4.1: Check PostgreSQL availability
+#### Step 4.1: Confirm one-time host prep is done
+
+Check for all of these before continuing:
 
 ```bash
-which psql >/dev/null 2>&1 && echo "PostgreSQL: AVAILABLE" || echo "PostgreSQL: NOT AVAILABLE - SKIPPING LAYER 4"
+which psql >/dev/null 2>&1 && echo "psql: OK" || echo "psql: MISSING"
+python3 -c "import psycopg2" >/dev/null 2>&1 && echo "psycopg2: OK" || echo "psycopg2: MISSING"
+systemctl is-active postgresql 2>/dev/null || true
 ```
 
-If PostgreSQL is not available, skip to Layer 5. Optionally offer to install it:
-- macOS: `brew install postgresql@17 && brew services start postgresql@17`
-- Linux: `sudo apt install postgresql postgresql-contrib`
+If any of those are missing, stop and do the whole prerequisite block in one go:
 
-If the user declines or installation fails, skip Layer 4 entirely.
+**Ubuntu/Debian:**
+
+```bash
+sudo apt update
+sudo apt install -y \
+  git curl build-essential python3-pip python3-venv libpq-dev \
+  postgresql postgresql-contrib
+# Install pgvector for your PostgreSQL version (check with: pg_config --version)
+sudo apt install -y postgresql-17-pgvector || sudo apt install -y postgresql-16-pgvector || sudo apt install -y postgresql-14-pgvector
+sudo systemctl enable --now postgresql
+python3 -m pip install --user --upgrade pip psycopg2-binary
+sudo -u postgres psql -c "CREATE DATABASE openclaw_memory;" 2>/dev/null || true
+```
+
+**macOS (Homebrew):**
+
+```bash
+brew install postgresql@17 pgvector
+brew services start postgresql@17
+pip3 install psycopg2-binary
+createdb openclaw_memory 2>/dev/null || true
+```
+
+If `CREATE EXTENSION vector;` still fails after this, verify that the pgvector package matches your PostgreSQL major version.
+
+For OpenClaw 2026.3.13, if the agent needs to run these commands through Telegram, the user should first send `/elevated full` and then approve any pending exec using the exact `/approve <id> ...` command OpenClaw returns.
 
 #### Step 4.2: Create the vector-memory skill directory
 
@@ -442,20 +469,27 @@ psql openclaw_memory -c "CREATE TABLE IF NOT EXISTS memories (id SERIAL PRIMARY 
 psql openclaw_memory -c "CREATE INDEX IF NOT EXISTS memories_embedding_idx ON memories USING hnsw (embedding vector_cosine_ops);"
 ```
 
+If the `CREATE EXTENSION` step fails, PostgreSQL is installed but the **pgvector extension package is missing**. Install it before continuing:
+- Ubuntu/Debian: `sudo apt install -y postgresql-17-pgvector` (adjust `17` to match your PG major version from `pg_config --version`)
+- macOS: `brew install pgvector`
+
+Do not continue to the initial flush until pgvector is working.
+
 #### Step 4.6: Check for Gemini API key
 
 ```bash
 echo $GEMINI_API_KEY
 ```
 
-If the GEMINI_API_KEY environment variable is empty or unset, ask the user:
+If the `GEMINI_API_KEY` environment variable is empty or unset, ask the user:
 
-> "The vector memory system uses Google Gemini for embeddings (free tier, no credit card needed). Do you have a Gemini API key? Get one free at https://aistudio.google.com. Paste it here and I will configure it."
+> "Module 04 uses Google Gemini embeddings. Get a free key at https://aistudio.google.com → Get API key, then paste it here and I will configure `GEMINI_API_KEY` for the vector-memory scripts."
 
-Once you have the key, add it to the shell profile:
-```bash
-echo 'export GEMINI_API_KEY="THE_KEY_HERE"' >> ~/.zshrc && source ~/.zshrc
-```
+Once you have the key, add it to the user’s active shell profile:
+- bash: `echo 'export GEMINI_API_KEY="THE_KEY_HERE"' >> ~/.bashrc && source ~/.bashrc`
+- zsh: `echo 'export GEMINI_API_KEY="THE_KEY_HERE"' >> ~/.zshrc && source ~/.zshrc`
+
+If the user prefers OpenClaw-managed secrets, mention `openclaw secrets configure`, but keep in mind the scripts in this module read `GEMINI_API_KEY` from the shell environment.
 
 #### Step 4.7: Run the initial memory flush
 

@@ -34,6 +34,8 @@ Before installing, verify:
 
 ### Step 1: Present Team Presets Menu
 
+Before showing the menu, tell the user this practical recommendation from the install/debug session: if they primarily want OpenClaw for coding, start with **5. Solo Developer** unless they already know they need a larger multi-role roster. It is the cleanest low-friction profile and works well with Mission Control.
+
 Present the following menu to the user. This determines which agents to configure.
 
 > **Welcome to Agent Team Setup!**

@@ -10,6 +10,8 @@ This repository contains a **self-installing, modular setup system** for OpenCla
 
 ## Quick Start
 
+**Before you start:** read [`PRACTICAL-SETUP-NOTES.md`](./PRACTICAL-SETUP-NOTES.md). It captures the real-world install/debug friction points for OpenClaw 2026.3.13, including `/elevated full`, Telegram exec approvals, PostgreSQL batching, Control UI access, and Gemini key setup.
+
 Send this message to your OpenClaw Telegram bot:
 
 ```
@@ -151,9 +153,12 @@ Or just `install all` and let the orchestrator handle the order.
 - OpenClaw installed and running via Telegram
 - Python 3.8+
 - Git
-- PostgreSQL 14+ (optional, for module 04 vector memory)
+- Ability to run one **batched** host-prereq step early (`sudo apt ...`, PostgreSQL service start, Python deps)
+- PostgreSQL 14+ plus **pgvector** availability if you want module 04 vector memory
 - Google Gemini API key (free, for embeddings in module 04)
 - API keys for desired AI models (for module 06 multi-model agents)
+
+See [`PRACTICAL-SETUP-NOTES.md`](./PRACTICAL-SETUP-NOTES.md) for the recommended one-shot prerequisite block and current approval/config guidance.
 
 ## Updating
 
@@ -170,6 +175,8 @@ git pull
 The orchestrator compares installed versions with repo versions and re-runs only what changed.
 
 ## Troubleshooting
+
+Start with [`PRACTICAL-SETUP-NOTES.md`](./PRACTICAL-SETUP-NOTES.md) if you hit repeated sudo prompts, missing Telegram approvals, PostgreSQL/pgvector problems, Control UI confusion, or Gemini key issues.
 
 ### Setup interrupted mid-module
 Just restart - the state file tracks progress. The module will detect what's already done and skip completed steps.
