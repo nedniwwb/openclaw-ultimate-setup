@@ -39,7 +39,7 @@ OpenClaw will:
 
 | # | Module | What It Does |
 |---|--------|-------------|
-| 01 | **Skills Core** | Installs essential skills: web search, browser agent, PDF handler, Google Sheets, code executor, file manager |
+| 01 | **Skills Core** | Installs essential skills: web search, browser agent, PDF handler, Google Sheets, code executor, file manager. For full runtime readiness, also install PDF/XLSX/Sheets dependencies and credentials. |
 | 02 | **Skill Guard** | Prevents skill conflicts, tracks token budgets, recommends disabling low-value skills |
 | 03 | **Skill Detector** | Automatically detects workflow patterns and creates new skills from your usage |
 | 04 | **Memory System** | Vector DB (PostgreSQL + pgvector), smart context loading, auto-curation cron - saves ~80% token cost |

@@ -23,9 +23,14 @@ Run these yourself, or have OpenClaw do them **after** you enable elevated mode:
 
 ```bash
 sudo apt update
-sudo apt install -y   git curl build-essential python3-pip python3-venv libpq-dev   postgresql postgresql-contrib
+sudo apt install -y \
+  git curl build-essential python3-pip python3-venv libpq-dev \
+  postgresql postgresql-contrib \
+  poppler-utils qpdf tesseract-ocr libreoffice ffmpeg pandoc imagemagick default-jre
 sudo systemctl enable --now postgresql
-python3 -m pip install --user --upgrade pip psycopg2-binary
+python3 -m pip install --user --upgrade pip psycopg2-binary \
+  PyPDF2 pdfplumber tabula-py google-api-python-client google-auth \
+  google-auth-oauthlib google-auth-httplib2 pandas openpyxl xlrd pillow reportlab pyyaml
 ```
 
 Then create the memory database once:
@@ -38,7 +43,9 @@ If `CREATE EXTENSION vector;` later fails, you are missing **pgvector** for your
 
 ### Why do this first?
 
-Because modules 01 and 04 are the main places where package installs, Python deps, PostgreSQL service state, and local user permissions collide. Doing it once avoids repeated approval loops and half-configured DB state.
+Because modules 01 and 04 are the main places where package installs, Python deps, PostgreSQL service state, Java requirements for `tabula-py`, Google Sheets client libraries, and local user permissions collide. Doing it once avoids repeated approval loops and half-configured DB state.
+
+This also turns `pdf-handler`, `gws-sheets`, and spreadsheet/file-manager flows from “skill markdown exists” into “runtime actually works”.
 
 ## 2) Elevated mode and exec approvals in 2026.3.13
 
@@ -169,6 +176,20 @@ printf '%s
 ```
 
 If you prefer OpenClaw-managed secrets, use `openclaw secrets configure`, but the scripts in this repo still expect `GEMINI_API_KEY` in the environment.
+
+### Google Sheets credentials are separate
+
+Installing Python libraries does **not** make Google Sheets ready by itself.
+You still need either:
+- a service account JSON with Sheets API enabled, or
+- OAuth client credentials plus a login flow
+
+Recommended minimum:
+```bash
+export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcloud/application_default_credentials.json"
+```
+
+If that file does not exist yet, create credentials in Google Cloud Console, enable the Google Sheets API, download the JSON, and point `GOOGLE_APPLICATION_CREDENTIALS` at it.
 
 ## 5) Other friction points we actually hit
 

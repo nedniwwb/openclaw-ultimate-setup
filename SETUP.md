@@ -53,6 +53,13 @@ Valid statuses: `not_installed`, `in_progress`, `installed`, `failed`, `outdated
 
 Before any module installation, verify:
 
+Also keep this distinction explicit throughout the run:
+- file/skill installed
+- runtime dependencies installed
+- credentials configured
+
+A module is only fully working when all three are true.
+
 1. **OpenClaw is running**: Check that the OpenClaw process is active
 2. **Workspace exists**: `~/.openclaw/workspace/` must exist
 3. **HEARTBEAT.md exists**: `~/.openclaw/workspace/HEARTBEAT.md` must exist
@@ -73,11 +80,16 @@ For Ubuntu/Debian, recommend this exact pattern:
 sudo apt update
 sudo apt install -y \
   git curl build-essential python3-pip python3-venv libpq-dev \
-  postgresql postgresql-contrib
+  postgresql postgresql-contrib \
+  poppler-utils qpdf tesseract-ocr libreoffice ffmpeg pandoc imagemagick default-jre
 sudo systemctl enable --now postgresql
-python3 -m pip install --user --upgrade pip psycopg2-binary
+python3 -m pip install --user --upgrade pip psycopg2-binary \
+  PyPDF2 pdfplumber tabula-py google-api-python-client google-auth \
+  google-auth-oauthlib google-auth-httplib2 pandas openpyxl xlrd pillow reportlab pyyaml
 sudo -u postgres psql -c "CREATE DATABASE openclaw_memory;" 2>/dev/null || true
 ```
+
+This upfront batch reduces repeated sudo interruptions and makes modules 01 + 04 much more likely to succeed on the first pass.
 
 Then explain these approval rules for OpenClaw 2026.3.13 before proceeding:
 - For a setup session that needs elevated exec, have the user send `/elevated full` first.

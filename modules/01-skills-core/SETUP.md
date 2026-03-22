@@ -45,20 +45,64 @@ mkdir -p ~/.openclaw/workspace/skills/file-manager
 
 ### Step 1.5: Install required dependencies
 
-Several skills require Python packages and system tools. Install what's needed:
+Several skills require Python packages and system tools. If you want this module to be *fully working* rather than just “skill files exist”, install them up front.
 
+#### Linux (recommended batch install)
 ```bash
-# Python packages for PDF handling, Google Sheets, and data processing
-pip3 install PyPDF2 pdfplumber tabula-py google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2 pyyaml
+sudo apt-get update && sudo apt-get install -y \
+  poppler-utils \
+  qpdf \
+  tesseract-ocr \
+  libreoffice \
+  ffmpeg \
+  pandoc \
+  imagemagick \
+  default-jre \
+  python3-pip
 
-# System tools (macOS)
-# brew install poppler tesseract qpdf pandoc imagemagick
-
-# System tools (Linux)
-# sudo apt install poppler-utils tesseract-ocr qpdf pandoc imagemagick
+python3 -m pip install --break-system-packages \
+  PyPDF2 \
+  pdfplumber \
+  tabula-py \
+  google-api-python-client \
+  google-auth \
+  google-auth-oauthlib \
+  google-auth-httplib2 \
+  pandas \
+  openpyxl \
+  xlrd \
+  pillow \
+  reportlab \
+  pyyaml
 ```
 
-Note: System tools are commented out. Uncomment the line appropriate for your OS. These are optional but recommended for full functionality of pdf-handler and file-manager skills.
+#### macOS
+```bash
+brew install poppler tesseract qpdf libreoffice ffmpeg pandoc imagemagick openjdk python
+python3 -m pip install \
+  PyPDF2 \
+  pdfplumber \
+  tabula-py \
+  google-api-python-client \
+  google-auth \
+  google-auth-oauthlib \
+  google-auth-httplib2 \
+  pandas \
+  openpyxl \
+  xlrd \
+  pillow \
+  reportlab \
+  pyyaml
+```
+
+Why these matter:
+- `pdftotext`, `qpdf`, `tesseract` → real PDF extraction / repair / OCR
+- `libreoffice` + `openpyxl`/`pandas` → practical Excel/XLSX handling
+- `google-api-python-client` + auth libs → actual Google Sheets access
+- `default-jre` → required by `tabula-py`
+- `reportlab` → lets you run a tiny local PDF smoke-test without a LaTeX toolchain
+
+These are not truly optional if you want pdf-handler / gws-sheets / file-manager to pass a realistic smoke test.
 
 ### Step 2: Install each skill
 
