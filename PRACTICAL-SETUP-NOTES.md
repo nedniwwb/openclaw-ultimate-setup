@@ -198,8 +198,25 @@ If that file does not exist yet, create credentials in Google Cloud Console, ena
 - **Approval UX needed current wording.** The important commands are `/elevated full` and the exact `/approve <id> ...` returned by OpenClaw.
 - **Control/config checks were under-emphasized.** `openclaw config validate`, `status`, and `health` catch a lot before you burn time debugging module text.
 - **Telegram exec approvals require config, not hope.** If the bot says approvals are disabled, fix config first instead of retrying the same failing step.
+- **Native cron registration works.** It is worth registering real OpenClaw cron jobs during setup instead of stopping at `crons.json` only.
+- **PEP 668 / externally managed Python matters.** On Debian/Ubuntu, package installs may need `pip install --user` or `--break-system-packages`.
+- **Google Sheets is only really ready after credentials work.** Library install alone is not enough.
 
-## 6) Suggested install order, practically
+## 6) Telegram audio transcription: simplest good path
+
+If you want voice-note handling without a giant media stack, start with one local engine:
+- `ffmpeg`
+- `faster-whisper`
+
+Recommended first-pass behavior:
+- treat Telegram voice/audio attachments as first-class input
+- transcribe locally first
+- then handle the transcript exactly like a text message
+
+Do **not** start with diarization, cloud fallback, or TTS unless you already need them.
+One stable local transcription path is more useful than a half-configured media zoo.
+
+## 7) Suggested install order, practically
 
 1. Do the host prep block above.
 2. Confirm OpenClaw itself is healthy.

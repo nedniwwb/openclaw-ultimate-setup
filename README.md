@@ -28,7 +28,7 @@ Read /path/to/openclaw-ultimate-setup/SETUP.md and follow its instructions.
 
 OpenClaw will:
 1. Check your current setup state
-2. Show you a menu of 13 available modules
+2. Show you a menu of 14 available modules
 3. Let you pick which ones to install
 4. Execute each module step-by-step
 5. Save progress after every step

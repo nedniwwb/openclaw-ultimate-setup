@@ -2,6 +2,8 @@
 
 **Version:** 1.0.0
 **Dependencies:** none
+
+Note: on current OpenClaw builds, native `openclaw cron` registration works and should be preferred over leaving this module as `crons.json` only.
 **Description:** Sets up a comprehensive cron automation system with morning briefings, evening summaries, weekly reviews, system maintenance, and backup triggers. Includes a natural-language cron management skill.
 
 ---
