@@ -17,24 +17,34 @@ Before installing any modules, show me the practical prerequisites checklist and
 
 The biggest source of friction was repeated sudo prompts and partial PostgreSQL setup during module 04. Fix that by batching **all host-level work first**.
 
-### Recommended one-time host prep (Ubuntu/Debian)
+### Recommended one-time host prep
 
-Run these yourself, or have OpenClaw do them **after** you enable elevated mode:
+Run these yourself, or have OpenClaw do them **after** you enable elevated mode.
+
+**Ubuntu/Debian:**
 
 ```bash
 sudo apt update
-sudo apt install -y   git curl build-essential python3-pip python3-venv libpq-dev   postgresql postgresql-contrib
+sudo apt install -y \
+  git curl build-essential python3-pip python3-venv libpq-dev \
+  postgresql postgresql-contrib
+# Install pgvector for your PostgreSQL version (check with: pg_config --version)
+sudo apt install -y postgresql-17-pgvector || sudo apt install -y postgresql-16-pgvector || sudo apt install -y postgresql-14-pgvector
 sudo systemctl enable --now postgresql
 python3 -m pip install --user --upgrade pip psycopg2-binary
-```
-
-Then create the memory database once:
-
-```bash
 sudo -u postgres psql -c "CREATE DATABASE openclaw_memory;" 2>/dev/null || true
 ```
 
-If `CREATE EXTENSION vector;` later fails, you are missing **pgvector** for your PostgreSQL version. Install the distro package for your PG major version (package name varies by distro), then retry module 04.
+**macOS (Homebrew):**
+
+```bash
+brew install postgresql@17 pgvector
+brew services start postgresql@17
+pip3 install psycopg2-binary
+createdb openclaw_memory 2>/dev/null || true
+```
+
+If `CREATE EXTENSION vector;` still fails, verify that the pgvector package matches your PostgreSQL major version.
 
 ### Why do this first?
 

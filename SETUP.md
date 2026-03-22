@@ -63,7 +63,7 @@ Before any module installation, verify:
 
 If any critical check fails, report it and ask the user how to proceed.
 
-### Step 2.5: One-time host prerequisites (do this before modules that need sudo/system services)
+### Step 3: One-time host prerequisites (do this before modules that need sudo/system services)
 
 Before installing modules that touch system packages, Python build deps, or PostgreSQL (especially modules 01 and 04), stop and ask the user to batch that work into **one early prerequisite block** instead of prompting repeatedly later.
 
@@ -88,7 +88,7 @@ Also point the user to `PRACTICAL-SETUP-NOTES.md` for current guidance on Telegr
 
 ---
 
-## STEP 3: Present Module Menu
+## STEP 4: Present Module Menu
 
 Show the user the current state of all modules:
 
@@ -128,7 +128,7 @@ Commands:
 
 ---
 
-## STEP 4: Execute Modules
+## STEP 5: Execute Modules
 
 When the user selects modules to install:
 
@@ -165,7 +165,7 @@ All module SETUP.md files are in this repository under `modules/<module-id>/SETU
 
 ---
 
-## STEP 5: Post-Installation Summary
+## STEP 6: Post-Installation Summary
 
 After all selected modules are installed, show:
 

@@ -12,7 +12,6 @@ This repository contains a **self-installing, modular setup system** for OpenCla
 
 **Before you start:** read [`PRACTICAL-SETUP-NOTES.md`](./PRACTICAL-SETUP-NOTES.md). It captures the real-world install/debug friction points for OpenClaw 2026.3.13, including `/elevated full`, Telegram exec approvals, PostgreSQL batching, Control UI access, and Gemini key setup.
 
-
 Send this message to your OpenClaw Telegram bot:
 
 ```
@@ -178,7 +177,6 @@ The orchestrator compares installed versions with repo versions and re-runs only
 ## Troubleshooting
 
 Start with [`PRACTICAL-SETUP-NOTES.md`](./PRACTICAL-SETUP-NOTES.md) if you hit repeated sudo prompts, missing Telegram approvals, PostgreSQL/pgvector problems, Control UI confusion, or Gemini key issues.
-
 
 ### Setup interrupted mid-module
 Just restart - the state file tracks progress. The module will detect what's already done and skip completed steps.

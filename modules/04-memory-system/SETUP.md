@@ -205,19 +205,32 @@ python3 -c "import psycopg2" >/dev/null 2>&1 && echo "psycopg2: OK" || echo "psy
 systemctl is-active postgresql 2>/dev/null || true
 ```
 
-If any of those are missing on Ubuntu/Debian, stop and do the whole prerequisite block in one go:
+If any of those are missing, stop and do the whole prerequisite block in one go:
+
+**Ubuntu/Debian:**
 
 ```bash
 sudo apt update
 sudo apt install -y \
   git curl build-essential python3-pip python3-venv libpq-dev \
   postgresql postgresql-contrib
+# Install pgvector for your PostgreSQL version (check with: pg_config --version)
+sudo apt install -y postgresql-17-pgvector || sudo apt install -y postgresql-16-pgvector || sudo apt install -y postgresql-14-pgvector
 sudo systemctl enable --now postgresql
 python3 -m pip install --user --upgrade pip psycopg2-binary
 sudo -u postgres psql -c "CREATE DATABASE openclaw_memory;" 2>/dev/null || true
 ```
 
-If `CREATE EXTENSION vector;` fails later, that means **pgvector is still missing** for the installed PostgreSQL version. Install the matching distro package, then retry this layer.
+**macOS (Homebrew):**
+
+```bash
+brew install postgresql@17 pgvector
+brew services start postgresql@17
+pip3 install psycopg2-binary
+createdb openclaw_memory 2>/dev/null || true
+```
+
+If `CREATE EXTENSION vector;` still fails after this, verify that the pgvector package matches your PostgreSQL major version.
 
 For OpenClaw 2026.3.13, if the agent needs to run these commands through Telegram, the user should first send `/elevated full` and then approve any pending exec using the exact `/approve <id> ...` command OpenClaw returns.
 
@@ -456,7 +469,11 @@ psql openclaw_memory -c "CREATE TABLE IF NOT EXISTS memories (id SERIAL PRIMARY 
 psql openclaw_memory -c "CREATE INDEX IF NOT EXISTS memories_embedding_idx ON memories USING hnsw (embedding vector_cosine_ops);"
 ```
 
-If the `CREATE EXTENSION` step fails, stop and explain that PostgreSQL is installed but the **pgvector extension package is missing**. Do not continue to the initial flush until that is fixed.
+If the `CREATE EXTENSION` step fails, PostgreSQL is installed but the **pgvector extension package is missing**. Install it before continuing:
+- Ubuntu/Debian: `sudo apt install -y postgresql-17-pgvector` (adjust `17` to match your PG major version from `pg_config --version`)
+- macOS: `brew install pgvector`
+
+Do not continue to the initial flush until pgvector is working.
 
 #### Step 4.6: Check for Gemini API key
 
